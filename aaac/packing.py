@@ -2,16 +2,12 @@
 
 Per layer we store
   * 4-bit codes, two per byte
-  * one scale per group (FP8-E4M3-valued for NVFP4 stored as fp16 bits*, fp16 for INT4)
-  * INT4 only: one zero point per group (fp16, as in AutoAWQ)
+  * one scale per group (FP8 E4M3 for NVFP4, fp16 for INT4)
+  * INT4 only: one 4-bit zero point per group (two per byte, as in AutoAWQ)
   * two BF16 tables of 15/16 entries (≤ 64 bytes)
   * the selection bits σ:
       S == g  ->  stored in the sign bit of the (always positive) scale: 0 extra bits
       S <  g  ->  bit-packed separately, 1/S extra bits per weight
-
-(*) With e4m3_max=480 the scale grid includes 480, so scales are kept as fp16
-bits (every value is an E4M3 grid point).  With e4m3_max=448 they are stored as
-torch.float8_e4m3fn and the sign trick is applied to the FP8 byte directly.
 """
 
 from __future__ import annotations
@@ -59,14 +55,16 @@ def pack(res: AAACResult) -> dict:
            "codebooks": torch.stack([cb.to(torch.bfloat16) for cb in res.codebooks]).cpu()}
     if m["layout"] == "nvfp4":
         assert m["S"] == m["g"], "NVFP4 packing implemented for S == g"
-        as_fp8 = m["e4m3_max"] <= 448
         out.update(codes=pack_nibbles(codes.reshape(N, -1, m["g"])).cpu(),
-                   scales=_signed_scales(m["sc"], res.sigma, as_fp8).cpu(),
+                   scales=_signed_scales(m["sc"], res.sigma, True).cpu(),
                    tensor_scale=float(m["ts"]), pad=m["pad"])
     else:
         g, S = m["g"], m["S"]
+        z = m["zeros"].to(torch.uint8)                            # integers in [0, 15]
+        if z.shape[-1] % 2:
+            z = torch.nn.functional.pad(z, (0, 1))
         out.update(codes=pack_nibbles(codes.reshape(N, -1, g)).cpu(),
-                   zeros=m["zeros"].half().cpu())
+                   zeros=pack_nibbles(z).cpu(), n_groups=m["zeros"].shape[-1])
         if S == g:
             out["scales"] = _signed_scales(m["scales"], res.sigma, False).cpu()
         else:
@@ -94,7 +92,7 @@ def unpack(p: dict, device="cuda", dtype=torch.bfloat16) -> torch.Tensor:
         W = (vals * sc.unsqueeze(-1)).reshape(N, -1) * p["tensor_scale"]
         W = W[:, :p["K"]]
     else:
-        z = p["zeros"].to(device).float().unsqueeze(-1)
+        z = unpack_nibbles(p["zeros"].to(device))[:, :p["n_groups"]].float().unsqueeze(-1)
         W = ((vals - z) * sc.unsqueeze(-1)).reshape(N, -1)
     return W.to(dtype)
 
@@ -104,7 +102,7 @@ def packed_bits_per_weight(p: dict) -> float:
     bits = p["codes"].numel() * 8 + p["scales"].numel() * p["scales"].element_size() * 8
     bits += p["codebooks"].numel() * 16
     if "zeros" in p:
-        bits += p["zeros"].numel() * 16
+        bits += p["n_groups"] * p["codes"].shape[0] * 4
     if "sigma_bits" in p:
         bits += p["sigma_bits"].numel() * 8
     return bits / n_w

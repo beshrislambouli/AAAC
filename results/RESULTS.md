@@ -8,33 +8,33 @@ AAAC uses 10 outer x 30 inner iterations and 4 x 2048 C4 calibration tokens.
 
 | model | BF16 | RTN | IF4 | AWQ | AAAC | AAAC gap recovery |
 |---|---|---|---|---|---|---|
-| Llama-3.2-1B | 9.75 | 10.74 | 10.68 | 10.53 | 10.26 | 48.5% |
-| Llama-3.2-3B | 7.81 | 8.24 | 8.18 | 8.15 | 8.03 | 49.0% |
-| Llama-3.1-8B | 6.24 | 6.62 | 6.57 | 6.57 | 6.44 | 49.0% |
-| Qwen3.5-2B | 12.11 | 13.41 | 12.82 | 12.60 | 12.43 | 74.9% |
-| Qwen3.5-4B | 9.59 | 10.41 | 10.35 | 10.27 | 10.05 | 43.2% |
-| Qwen3.5-9B | 8.65 | 9.18 | 9.29 | 9.03 | 8.75 | 80.1% |
-| Qwen3.5-27B | 6.90 | 7.12 | 7.01 | 7.07 | 6.88 | 106.6% |
-| Qwen2.5-0.5B | 13.08 | 14.38 | 14.18 | 14.22 | 13.71 | 51.0% |
-| Qwen2.5-7B | 6.84 | 7.08 | 7.02 | 7.04 | 6.98 | 43.4% |
-| Qwen2.5-14B | 5.29 | 5.64 | 5.59 | 5.59 | 5.49 | 43.3% |
-| Qwen2.5-32B | 5.02 | 5.23 | 5.17 | 5.21 | 5.13 | 48.3% |
+| Llama-3.2-1B | 9.75 | 10.74 | 10.68 | 10.53 | 10.25 | 49.9% |
+| Llama-3.2-3B | 7.81 | 8.24 | 8.18 | 8.15 | 8.03 | 48.1% |
+| Llama-3.1-8B | 6.24 | 6.62 | 6.57 | 6.57 | 6.44 | 49.2% |
+| Qwen3.5-2B | 12.11 | 13.41 | 12.82 | 12.60 | 12.51 | 69.2% |
+| Qwen3.5-4B | 9.59 | 10.41 | 10.35 | 10.27 | 9.74 | 81.4% |
+| Qwen3.5-9B | 8.65 | 9.18 | 9.29 | 9.03 | 8.63 | 103.5% |
+| Qwen3.5-27B | 6.90 | 7.12 | 7.01 | 7.07 | 6.95 | 76.8% |
+| Qwen2.5-0.5B | 13.08 | 14.38 | 14.18 | 14.22 | 13.79 | 45.2% |
+| Qwen2.5-7B | 6.84 | 7.08 | 7.02 | 7.04 | 6.97 | 44.5% |
+| Qwen2.5-14B | 5.29 | 5.64 | 5.59 | 5.59 | 5.49 | 43.5% |
+| Qwen2.5-32B | 5.02 | 5.23 | 5.17 | 5.21 | 5.13 | 48.1% |
 
 ## NVFP4 layout (groups of 16, W4A16), C4
 
 | model | BF16 | RTN | IF4 | AWQ | AAAC | AAAC gap recovery |
 |---|---|---|---|---|---|---|
-| Llama-3.2-1B | 13.68 | 15.46 | 15.16 | 15.00 | 14.49 | 54.6% |
-| Llama-3.2-3B | 11.10 | 11.92 | 11.76 | 11.70 | 11.48 | 53.5% |
-| Llama-3.1-8B | 9.38 | 10.10 | 9.96 | 9.97 | 9.73 | 52.0% |
-| Qwen3.5-2B | 17.26 | 18.24 | 18.04 | 17.96 | 17.79 | 45.8% |
-| Qwen3.5-4B | 13.73 | 14.24 | 14.10 | 14.12 | 14.01 | 46.6% |
-| Qwen3.5-9B | 11.99 | 12.35 | 12.31 | 12.22 | 12.15 | 55.9% |
-| Qwen3.5-27B | 10.29 | 10.46 | 10.42 | 10.40 | 10.37 | 54.2% |
-| Qwen2.5-0.5B | 19.81 | 21.57 | 21.29 | 21.26 | 20.70 | 49.6% |
-| Qwen2.5-7B | 11.67 | 11.95 | 11.91 | 11.88 | 11.82 | 44.6% |
-| Qwen2.5-14B | 10.19 | 10.46 | 10.42 | 10.38 | 10.33 | 48.0% |
-| Qwen2.5-32B | 10.02 | 10.16 | 10.14 | 10.14 | 10.09 | 50.4% |
+| Llama-3.2-1B | 13.68 | 15.46 | 15.16 | 15.00 | 14.47 | 55.6% |
+| Llama-3.2-3B | 11.10 | 11.92 | 11.76 | 11.70 | 11.48 | 53.3% |
+| Llama-3.1-8B | 9.38 | 10.10 | 9.96 | 9.97 | 9.72 | 53.0% |
+| Qwen3.5-2B | 17.26 | 18.24 | 18.04 | 17.96 | 17.66 | 59.6% |
+| Qwen3.5-4B | 13.73 | 14.24 | 14.10 | 14.12 | 14.03 | 42.4% |
+| Qwen3.5-9B | 11.99 | 12.35 | 12.31 | 12.22 | 12.16 | 51.3% |
+| Qwen3.5-27B | 10.29 | 10.46 | 10.42 | 10.40 | 10.36 | 55.0% |
+| Qwen2.5-0.5B | 19.81 | 21.57 | 21.29 | 21.26 | 20.75 | 46.5% |
+| Qwen2.5-7B | 11.67 | 11.95 | 11.91 | 11.88 | 11.82 | 44.8% |
+| Qwen2.5-14B | 10.19 | 10.46 | 10.42 | 10.38 | 10.32 | 49.3% |
+| Qwen2.5-32B | 10.02 | 10.16 | 10.14 | 10.14 | 10.10 | 45.7% |
 
 ## INT4 layout (asymmetric, groups of 128), WikiText-2, W4A16
 
@@ -78,17 +78,17 @@ AAAC uses 10 outer x 30 inner iterations and 4 x 2048 C4 calibration tokens.
 
 | layout | model | method | calibration (s) | quantization (s) | GPU |
 |---|---|---|---|---|---|
-| nvfp4 | Llama-3.2-1B | aaac | 8.4 | 2.6 | NVIDIA H100 PCIe |
-| nvfp4 | Llama-3.2-3B | aaac | 11.9 | 6.1 | NVIDIA H100 PCIe |
-| nvfp4 | Llama-3.1-8B | aaac | 17.5 | 13.3 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen3.5-2B | aaac | 10.6 | 4.5 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen3.5-4B | aaac | 11.9 | 20.7 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen3.5-9B | aaac | 26.8 | 13.2 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen3.5-27B | aaac | 43.6 | 41.1 | NVIDIA H100 80GB HBM3 |
-| nvfp4 | Qwen2.5-0.5B | aaac | 5.3 | 2.1 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen2.5-7B | aaac | 15.8 | 12.2 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen2.5-14B | aaac | 24.0 | 23.4 | NVIDIA H100 PCIe |
-| nvfp4 | Qwen2.5-32B | aaac | 40.0 | 61.6 | NVIDIA H100 PCIe |
+| nvfp4 | Llama-3.2-1B | aaac | 18.7 | 7.5 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Llama-3.2-3B | aaac | 23.4 | 8.7 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Llama-3.1-8B | aaac | 9.2 | 9.8 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen3.5-2B | aaac | 18.4 | 6.5 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen3.5-4B | aaac | 5.1 | 4.3 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen3.5-9B | aaac | 6.2 | 7.1 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen3.5-27B | aaac | 9.0 | 21.3 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen2.5-0.5B | aaac | 14.1 | 9.0 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen2.5-7B | aaac | 15.0 | 8.3 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen2.5-14B | aaac | 14.4 | 13.9 | NVIDIA H100 80GB HBM3 |
+| nvfp4 | Qwen2.5-32B | aaac | 3.9 | 23.5 | NVIDIA H100 80GB HBM3 |
 | int4 | Llama-3.2-3B | aaac_s128 | 3.0 | 3.0 | NVIDIA H100 80GB HBM3 |
 | int4 | Llama-3.2-3B | aaac_s16 | 3.0 | 2.7 | NVIDIA H100 80GB HBM3 |
 | int4 | Llama-3.1-8B | aaac_s128 | 3.1 | 6.4 | NVIDIA H100 80GB HBM3 |
@@ -126,11 +126,11 @@ full: 13.077, RTN: 14.377.
 
 | 2048-token sequences | PPL |
 |---|---|
-| 1 | 13.728 |
-| 2 | 13.722 |
-| 4 | 13.714 |
-| 8 | 13.719 |
-| 16 | 13.721 |
+| 1 | 13.795 |
+| 2 | 13.808 |
+| 4 | 13.789 |
+| 8 | 13.747 |
+| 16 | 13.740 |
 
 ## Iteration budget, Qwen2.5-0.5B (int4, S=128), WikiText-2
 
@@ -168,17 +168,17 @@ full: 13.071, RTN: 15.536. 0×N = quantile-initialised tables, no update. The fi
 
 ## Iteration budget, Qwen2.5-0.5B (nvfp4), WikiText-2
 
-full: 13.077, RTN: 14.377. 0×N = quantile-initialised tables, no update. The first outer iteration gives 78.6% of the improvement over the initial tables (relative to the best budget).
+full: 13.077, RTN: 14.377. 0×N = quantile-initialised tables, no update. The first outer iteration gives 78.7% of the improvement over the initial tables (relative to the best budget).
 
 | outer × inner | PPL | quantization (s) |
 |---|---|---|
-| 0x30 | 14.216 | 0.6 |
-| 1x30 | 13.822 | 0.3 |
-| 2x30 | 13.786 | 0.4 |
-| 3x30 | 13.811 | 0.5 |
-| 5x30 | 13.759 | 0.6 |
-| 10x30 | 13.714 | 1.1 |
-| 20x30 | 13.729 | 1.9 |
-| 1x10 | 13.809 | 0.3 |
-| 3x10 | 13.817 | 0.4 |
-| 10x10 | 13.729 | 1.0 |
+| 0x30 | 14.225 | 3.9 |
+| 1x30 | 13.852 | 0.9 |
+| 2x30 | 13.806 | 0.4 |
+| 3x30 | 13.789 | 0.5 |
+| 5x30 | 13.751 | 0.6 |
+| 10x30 | 13.789 | 1.0 |
+| 20x30 | 13.803 | 1.9 |
+| 1x10 | 13.835 | 0.3 |
+| 3x10 | 13.805 | 0.4 |
+| 10x10 | 13.779 | 1.0 |

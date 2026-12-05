@@ -121,10 +121,11 @@ roughly 50 GPU-hours.
 - **Perplexity** is exp of the mean next-token loss over the segments.
 - **Model precision:** BF16 for the NVFP4 layout and FP16 for the INT4 layout (AutoAWQ's dtype).
 - **Which layers:** every linear layer except the embeddings and `lm_head` is quantized.
-- **Calibration** (AAAC and AWQ): the first 4 × 2048 tokens of the C4 train split.
+- **Calibration** (AAAC and the NVFP4 AWQ baseline): the first 4 × 2048 tokens of the C4 train
+  split. AutoAWQ uses its own default calibration set (128 × 512 tokens of the Pile validation split).
 - **AAAC settings:** 10 outer iterations × 30 k-means iterations; codebooks rounded to BF16.
-- **W4A8:** additionally quantizes the input of every linear layer to FP8 (E4M3), using a
-  dynamic per-tensor scale.
+- **W4A8:** additionally quantizes the input of every linear layer, including the output head,
+  to FP8 (E4M3) with a dynamic per-tensor scale, for all methods.
 
 Baselines:
 
@@ -133,7 +134,8 @@ Baselines:
 - **IF4:** for every group of 16, the lower-MSE choice between FP4 and a scaled INT4 grid.
 - **AWQ (NVFP4):** AWQ's per-channel scale search (α ∈ 20-point grid in [0, 1]), followed by
   NVFP4 RTN.
-- **AutoAWQ (INT4):** the official AutoAWQ 0.2.9 package (zero point, g=128, GEMM kernels).
+- **AutoAWQ (INT4):** the official AutoAWQ 0.2.9 package (zero point, g=128, GEMM kernels) with
+  its default calibration data and settings.
 - **RTN (INT4):** asymmetric round-to-nearest, identical to AutoAWQ's pseudo-quantization.
 
 Downstream accuracy uses lm-evaluation-harness 0.4.11 with each task's default few-shot

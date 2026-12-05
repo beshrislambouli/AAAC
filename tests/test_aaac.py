@@ -64,13 +64,13 @@ def test_importance_none_is_uniform(device):
 
 
 @pytest.mark.parametrize("device", DEVICES)
-@pytest.mark.parametrize("layout,S,bpw", [("nvfp4", 16, 5.0), ("int4", 128, 4.25), ("int4", 16, 4.31)])
+@pytest.mark.parametrize("layout,S,bpw", [("nvfp4", 16, 4.5), ("int4", 128, 4.16), ("int4", 16, 4.22)])
 def test_pack_roundtrip(device, layout, S, bpw):
     W, I = heavy_tailed(256, 1024, device=device, dtype=torch.bfloat16 if layout == "nvfp4" else torch.float16)
     r = run(layout, W, I, S)
     p = packing.pack(r)
     Wu = packing.unpack(p, device=device, dtype=W.dtype)
-    tol = 0 if layout == "nvfp4" else 1e-3          # INT4 scales/zeros are stored as fp16
+    tol = 0 if layout == "nvfp4" else 1e-3          # INT4 scales are stored as fp16
     assert ((Wu.float() - r.W_hat.float()).norm() / r.W_hat.float().norm()).item() <= tol
     assert abs(packing.packed_bits_per_weight(p) - bpw) < 0.02
     assert len(r.codebooks) == 2 and all(cb.numel() == (15 if layout == "nvfp4" else 16) for cb in r.codebooks)

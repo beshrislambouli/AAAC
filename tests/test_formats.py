@@ -5,9 +5,9 @@ from conftest import cuda, heavy_tailed
 
 
 def test_e4m3_grid():
-    g = formats.e4m3_grid(480.0)
-    assert g.max().item() == 480.0 and g.min().item() == 2.0 ** -9
-    assert formats.e4m3_grid(448.0).max().item() == 448.0
+    g = formats.e4m3_grid()
+    assert g.max().item() == 448.0 and g.min().item() == 2.0 ** -9
+    assert torch.equal(g, g.to(torch.float8_e4m3fn).float())        # every value is an OCP E4M3 value
     assert torch.all(g[1:] > g[:-1])
 
 

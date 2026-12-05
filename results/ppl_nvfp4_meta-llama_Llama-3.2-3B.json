@@ -30,13 +30,13 @@
    "gpu": "NVIDIA H100 PCIe"
   },
   "aaac": {
-   "quant_time_s": 6.1245644092559814,
-   "calib_time_s": 11.89150094985962,
+   "quant_time_s": 8.734001636505127,
+   "calib_time_s": 23.400173902511597,
    "n_outer": 10,
    "n_inner": 30,
-   "wikitext2": 8.030750017537517,
-   "c4": 11.48024866943937,
-   "gpu": "NVIDIA H100 PCIe"
+   "wikitext2": 8.03475571203469,
+   "c4": 11.482088151068547,
+   "gpu": "NVIDIA H100 80GB HBM3"
   }
  }
 }

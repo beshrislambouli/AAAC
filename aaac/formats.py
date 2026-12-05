@@ -1,13 +1,12 @@
 """4-bit weight formats: NVFP4 (groups of 16, FP8 group scales) and asymmetric INT4 (groups of 128).
 
 NVFP4 group setup (``NVFP4Groups``), used by AAAC in the NVFP4 layout
-  ts  = max|W| / (480 * 6)                 per-tensor FP32 scale
+  ts  = max|W| / (448 * 6)                 per-tensor FP32 scale
   W~  = W / ts, grouped by 16 along the input dimension
   sc  = round_to_E4M3(max|group| / 6)      per-group scale (positive)
   w~  = W~ / sc   in [-6, 6]               normalized weights
 
-  The scale grid is the E4M3 value set with all exponent codes (largest value 480);
-  ``e4m3_max=448`` restricts it to OCP E4M3.
+  The group scales are OCP FP8 E4M3 values (largest value 448), as in standard NVFP4.
 
 INT4 group setup (``INT4Groups``): AutoAWQ's asymmetric zero-point scheme
   s = (max - min).clamp(1e-5) / 15,  z = clamp(-round(min / s), 0, 15)
@@ -28,7 +27,7 @@ import torch.nn as nn
 FP4_POS = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
 
 
-def e4m3_grid(max_val: float = 480.0) -> torch.Tensor:
+def e4m3_grid(max_val: float = 448.0) -> torch.Tensor:
     """Positive FP8 E4M3 values (subnormals included) up to ``max_val``."""
     n_exp, n_man = 4, 3
     bias = 2 ** (n_exp - 1) - 1
@@ -66,10 +65,10 @@ def round_to_grid(x: torch.Tensor, grid: torch.Tensor) -> torch.Tensor:
 class NVFP4Groups:
     """Normalized view of a weight matrix in the NVFP4 layout."""
 
-    def __init__(self, W: torch.Tensor, group_size: int = 16, e4m3_max: float = 480.0):
+    def __init__(self, W: torch.Tensor, group_size: int = 16):
         N, K = W.shape
         Wf = W.float()
-        grid = e4m3_grid(e4m3_max).to(W.device)
+        grid = e4m3_grid().to(W.device)
         self.ts = max(Wf.abs().max().item() / (grid.max().item() * 6.0), 1e-12)
         Ws = Wf / self.ts
         self.pad = (group_size - K % group_size) % group_size

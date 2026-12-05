@@ -219,12 +219,12 @@ def _sel_importance(importance: torch.Tensor, n_cols: int, S: int, device) -> to
 
 @torch.no_grad()
 def aaac_nvfp4(W: torch.Tensor, importance: Optional[torch.Tensor], n_outer=10, n_inner=30,
-               n_codebooks=2, group_size=16, e4m3_max=480.0, callback=None) -> AAACResult:
+               n_codebooks=2, group_size=16, callback=None) -> AAACResult:
     """AAAC in the NVFP4 layout (g = S = 16, 15-entry tables).
 
     ``W``: [N, K] weight; ``importance``: [K] per-input-channel sum of squared activations
     (None = uniform)."""
-    G = NVFP4Groups(W, group_size, e4m3_max)
+    G = NVFP4Groups(W, group_size)
     N, ng, S = G.Wn.shape
     if importance is None:
         imp = torch.ones(ng, S, device=W.device)
@@ -238,7 +238,7 @@ def aaac_nvfp4(W: torch.Tensor, importance: Optional[torch.Tensor], n_outer=10, 
     tables, sigma, codes, Wg_hat = finalize(G.Wn, G.Wg, s, z, imp, tables, err_factors=(G.ts, G.ts))
     return AAACResult(G.to_weight(Wg_hat, W.dtype), tables, sigma, codes,
                       dict(layout="nvfp4", ts=G.ts, sc=G.sc, pad=G.pad, K=G.K, g=group_size,
-                           S=group_size, e4m3_max=e4m3_max))
+                           S=group_size))
 
 
 @torch.no_grad()
