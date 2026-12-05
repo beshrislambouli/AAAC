@@ -19,13 +19,16 @@ Quantizing a whole 8B model takes a few seconds on one H100.
 This repository contains the method, all baselines, and the scripts that produce every result
 in `results/`.
 
+Interactive demo: [AAAC on random layers](https://claude.ai/artifact/GSoHd7ratxvMrEUevr65sa), showing the output
+error of round-to-nearest and of each step of AAAC.
+
 ## Installation
 
 You need Python 3.10–3.12, an NVIDIA GPU, and a driver that supports CUDA 12.8. All results
 were produced on H100 80GB GPUs.
 
 ```bash
-git clone <this repository> aaac && cd aaac
+git clone https://github.com/beshrislambouli/AAAC.git && cd AAAC
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt          # pinned versions (torch 2.10 + CUDA 12.8)
 .venv/bin/python scripts/check_env.py               # GPU, Triton kernels, dataset access
