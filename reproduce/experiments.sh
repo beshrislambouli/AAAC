@@ -35,6 +35,11 @@ stage_main() {
         job "awq-${m##*/}" $h awq scripts/autoawq_baseline.py --model $m
     done
 
+    # layer output error of each step of AAAC (NVFP4)
+    for m in meta-llama/Llama-3.2-1B meta-llama/Llama-3.2-3B Qwen/Qwen3.5-4B; do
+        job "steps-${m##*/}" 0.2 main scripts/run_steps.py --model $m
+    done
+
     # sensitivity: iteration budget and calibration size
     job abl-iters-nv   0.5 main scripts/run_ablation.py --model Qwen/Qwen2.5-0.5B --layout nvfp4 --sweep iters
     job abl-iters-s16  0.5 main scripts/run_ablation.py --model Qwen/Qwen2.5-0.5B --layout int4 --S 16 --sweep iters

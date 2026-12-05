@@ -102,6 +102,17 @@ def main():
     table(L, "AAAC quantization time (all quantizable linear layers)",
           ["layout", "model", "method", "calibration (s)", "quantization (s)", "GPU"], rows)
 
+    # layer output error per step
+    S = {json.load(open(f))["model"]: json.load(open(f)) for f in sorted(glob.glob(os.path.join(R, "steps_nvfp4_*.json")))}
+    if S:
+        names = {"rtn": "RTN (fixed grid)", "step1": "+ learned grid", "step2": "+ activation weighting",
+                 "step3": "+ two grids (AAAC)"}
+        rows = [[names[k]] + [f"{S[m]['mean_output_mse'][k]:.3e} ({S[m]['mean_output_mse'][k] / S[m]['mean_output_mse']['rtn']:.3f})" for m in S] for k in names]
+        table(L, "Layer output MSE of each step of AAAC (NVFP4), held-out WikiText-2",
+              ["step"] + [m.split("/")[-1] for m in S], rows,
+              "Mean over all quantized linear layers of mean (xW^T - xW^^T)^2, inputs from the full-precision model; "
+              "in parentheses: relative to RTN.")
+
     # ablations
     for f in sorted(glob.glob(os.path.join(R, "ablation_*.json"))):
         A = json.load(open(f))

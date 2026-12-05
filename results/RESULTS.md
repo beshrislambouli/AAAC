@@ -108,6 +108,17 @@ AAAC uses 10 outer x 30 inner iterations and 4 x 2048 C4 calibration tokens.
 | int4 | llama-13b | aaac_s128 | 20.7 | 14.2 | NVIDIA H100 80GB HBM3 |
 | int4 | llama-13b | aaac_s16 | 20.7 | 17.7 | NVIDIA H100 80GB HBM3 |
 
+## Layer output MSE of each step of AAAC (NVFP4), held-out WikiText-2
+
+Mean over all quantized linear layers of mean (xW^T - xW^^T)^2, inputs from the full-precision model; in parentheses: relative to RTN.
+
+| step | Qwen3.5-4B | Llama-3.2-1B | Llama-3.2-3B |
+|---|---|---|---|
+| RTN (fixed grid) | 5.252e-03 (1.000) | 1.649e-03 (1.000) | 1.519e-03 (1.000) |
+| + learned grid | 4.668e-03 (0.889) | 1.344e-03 (0.815) | 1.223e-03 (0.805) |
+| + activation weighting | 4.239e-03 (0.807) | 1.296e-03 (0.786) | 1.181e-03 (0.778) |
+| + two grids (AAAC) | 2.843e-03 (0.541) | 9.185e-04 (0.557) | 8.354e-04 (0.550) |
+
 ## Calibration size, Qwen2.5-0.5B (int4, S=16), WikiText-2
 
 full: 13.071, RTN: 15.536.

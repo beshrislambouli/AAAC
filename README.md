@@ -110,6 +110,7 @@ roughly 50 GPU-hours.
 | NVFP4 layout (g=16): BF16, RTN, IF4, AWQ, AAAC | `run_ppl.py --layout nvfp4` | Llama-3.2-1B/3B, Llama-3.1-8B, Qwen3.5-2B/4B/9B/27B, Qwen2.5-0.5B/7B/14B/32B |
 | INT4 layout (g=128), W4A16 and W4A8: FP16, RTN, AutoAWQ, AAAC (S=128, S=16) | `run_ppl.py --layout int4 --w4a8`, `autoawq_baseline.py` | Qwen2.5-0.5B/7B/14B, Llama-3.2-3B, Llama-3.1-8B |
 | INT4 layout, LLaMA-1/2 | `run_ppl.py --layout int4` | LLaMA-7B/13B, Llama-2-7B/13B |
+| layer output error of each step of AAAC (NVFP4) | `run_steps.py` | Llama-3.2-1B/3B, Qwen3.5-4B |
 | iteration budget, calibration size | `run_ablation.py` | Qwen2.5-0.5B |
 | downstream accuracy (BBH, MATH, MMLU, HellaSwag, ARC-C, PIQA, GPQA, MuSR) | `run_downstream.py` | Qwen3.5-9B/27B |
 
@@ -154,7 +155,7 @@ aaac/packing.py   packed storage (codes, signed scales, codebooks) and bits-per-
 aaac/awq.py       AWQ scale search;  aaac/fp8.py  FP8 activation hooks (W4A8)
 aaac/methods.py   method registry used by the scripts
 aaac/data.py      calibration, WikiText-2 / C4 perplexity
-scripts/          experiments (run_ppl, run_ablation, run_downstream, autoawq_baseline),
+scripts/          experiments (run_ppl, run_steps, run_ablation, run_downstream, autoawq_baseline),
                   make_tables, check_env
 reproduce/        the experiment list and the local / Slurm launchers
 tests/            unit tests
