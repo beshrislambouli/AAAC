@@ -1,0 +1,46 @@
+{
+ "model": "meta-llama/Llama-3.1-8B",
+ "layout": "int4",
+ "dtype": "torch.float16",
+ "calib_samples": 4,
+ "c4_segments": 256,
+ "methods": {
+  "full": {
+   "wikitext2": 6.23756977359845,
+   "c4": 9.376520737972788,
+   "wikitext2_w4a8": 6.275224865983017,
+   "c4_w4a8": 9.433718559729009,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "int4_rtn": {
+   "quant_time_s": 0.2667810916900635,
+   "wikitext2": 6.824536555711725,
+   "c4": 10.406355895839031,
+   "wikitext2_w4a8": 6.866020378902314,
+   "c4_w4a8": 10.47751696469572,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s128": {
+   "quant_time_s": 6.383838653564453,
+   "calib_time_s": 3.132004737854004,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 6.601249676702627,
+   "c4": 10.014406400823953,
+   "wikitext2_w4a8": 6.63728366075203,
+   "c4_w4a8": 10.080473953776561,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s16": {
+   "quant_time_s": 5.560250759124756,
+   "calib_time_s": 3.132004737854004,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 6.535694699300144,
+   "c4": 9.899972379261694,
+   "wikitext2_w4a8": 6.573737951053679,
+   "c4_w4a8": 9.966796174997514,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "model": "Qwen/Qwen2.5-7B",
+ "autoawq": "0.2.9",
+ "transformers": "4.51.3",
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "quant_time_s": 441.5489695072174,
+ "c4_segments": 256,
+ "wikitext2": 7.090650056202047,
+ "c4": 11.988681695913394,
+ "wikitext2_w4a8": 7.132891292506116,
+ "c4_w4a8": 12.061595434883698
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv*/
+logs/
+checkpoints/
+*.egg-info/
+build/
+*.tmp
+.pytest_cache/

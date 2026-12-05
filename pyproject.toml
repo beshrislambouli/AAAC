@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aaac"
+version = "1.0.0"
+description = "AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM weight quantization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "triton", "transformers", "datasets", "accelerate", "tqdm"]
+
+[project.optional-dependencies]
+eval = ["lm_eval==0.4.11", "math-verify", "antlr4-python3-runtime==4.11.0", "sympy"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["aaac"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

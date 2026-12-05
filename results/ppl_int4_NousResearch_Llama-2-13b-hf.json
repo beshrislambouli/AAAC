@@ -1,0 +1,38 @@
+{
+ "model": "NousResearch/Llama-2-13b-hf",
+ "layout": "int4",
+ "dtype": "torch.float16",
+ "calib_samples": 4,
+ "c4_segments": 256,
+ "methods": {
+  "full": {
+   "wikitext2": 4.884054616341672,
+   "c4": 6.660067423530598,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "int4_rtn": {
+   "quant_time_s": 5.159333229064941,
+   "wikitext2": 4.98397439959857,
+   "c4": 6.800168319933634,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s128": {
+   "quant_time_s": 13.730814456939697,
+   "calib_time_s": 22.157995223999023,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 4.963813629854555,
+   "c4": 6.7500679679368085,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s16": {
+   "quant_time_s": 17.499512195587158,
+   "calib_time_s": 22.157995223999023,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 4.950602892295496,
+   "c4": 6.739898160308012,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  }
+ }
+}

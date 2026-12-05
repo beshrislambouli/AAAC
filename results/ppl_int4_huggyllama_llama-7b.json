@@ -1,0 +1,38 @@
+{
+ "model": "huggyllama/llama-7b",
+ "layout": "int4",
+ "dtype": "torch.float16",
+ "calib_samples": 4,
+ "c4_segments": 256,
+ "methods": {
+  "full": {
+   "wikitext2": 5.677129771707969,
+   "c4": 7.240198260632065,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "int4_rtn": {
+   "quant_time_s": 1.033092975616455,
+   "wikitext2": 5.963948578297026,
+   "c4": 7.596916079011612,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s128": {
+   "quant_time_s": 20.638396739959717,
+   "calib_time_s": 13.391018629074097,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 5.791178957365282,
+   "c4": 7.3819986249339795,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "aaac_s16": {
+   "quant_time_s": 9.086604595184326,
+   "calib_time_s": 13.391018629074097,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 5.779335085352276,
+   "c4": 7.351991841315178,
+   "gpu": "NVIDIA H100 80GB HBM3"
+  }
+ }
+}

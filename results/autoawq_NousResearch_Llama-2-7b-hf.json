@@ -1,0 +1,11 @@
+{
+ "model": "NousResearch/Llama-2-7b-hf",
+ "autoawq": "0.2.9",
+ "transformers": "4.51.3",
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "quant_time_s": 430.5206069946289,
+ "c4_segments": 256,
+ "wikitext2": 5.613217751408074,
+ "c4": 7.361638847969334
+}

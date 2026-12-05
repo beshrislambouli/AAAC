@@ -1,0 +1,42 @@
+{
+ "model": "meta-llama/Llama-3.2-1B",
+ "layout": "nvfp4",
+ "dtype": "torch.bfloat16",
+ "calib_samples": 4,
+ "c4_segments": 256,
+ "methods": {
+  "full": {
+   "wikitext2": 9.749935194774508,
+   "c4": 13.681062444388411,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "nvfp4_rtn": {
+   "quant_time_s": 0.38460326194763184,
+   "wikitext2": 10.739701031476896,
+   "c4": 15.455672286020487,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "if4": {
+   "quant_time_s": 0.3926866054534912,
+   "wikitext2": 10.676809199727298,
+   "c4": 15.16066468079661,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "awq": {
+   "quant_time_s": 13.211140394210815,
+   "calib_time_s": 8.391211032867432,
+   "wikitext2": 10.525850878441375,
+   "c4": 14.995473862757253,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "aaac": {
+   "quant_time_s": 2.6042799949645996,
+   "calib_time_s": 8.391211032867432,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 10.259256875196549,
+   "c4": 14.487392791851835,
+   "gpu": "NVIDIA H100 PCIe"
+  }
+ }
+}

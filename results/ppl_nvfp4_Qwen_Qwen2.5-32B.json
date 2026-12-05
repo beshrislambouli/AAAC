@@ -1,0 +1,42 @@
+{
+ "model": "Qwen/Qwen2.5-32B",
+ "layout": "nvfp4",
+ "dtype": "torch.bfloat16",
+ "calib_samples": 4,
+ "c4_segments": 256,
+ "methods": {
+  "full": {
+   "wikitext2": 5.017441064602114,
+   "c4": 10.024257790287669,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "nvfp4_rtn": {
+   "quant_time_s": 20.461419582366943,
+   "wikitext2": 5.227303426823385,
+   "c4": 10.164110275740978,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "if4": {
+   "quant_time_s": 21.294784784317017,
+   "wikitext2": 5.168200771633702,
+   "c4": 10.139171107507485,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "awq": {
+   "quant_time_s": 412.8952353000641,
+   "calib_time_s": 39.96810245513916,
+   "wikitext2": 5.2080387171180975,
+   "c4": 10.138552280499987,
+   "gpu": "NVIDIA H100 PCIe"
+  },
+  "aaac": {
+   "quant_time_s": 61.57237124443054,
+   "calib_time_s": 39.96810245513916,
+   "n_outer": 10,
+   "n_inner": 30,
+   "wikitext2": 5.12585535739733,
+   "c4": 10.093633789343144,
+   "gpu": "NVIDIA H100 PCIe"
+  }
+ }
+}

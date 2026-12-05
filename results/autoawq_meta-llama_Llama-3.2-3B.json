@@ -1,0 +1,13 @@
+{
+ "model": "meta-llama/Llama-3.2-3B",
+ "autoawq": "0.2.9",
+ "transformers": "4.51.3",
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "quant_time_s": 210.62266182899475,
+ "c4_segments": 256,
+ "wikitext2": 8.260519032549047,
+ "c4": 11.918436316823431,
+ "wikitext2_w4a8": 8.300434818093587,
+ "c4_w4a8": 11.994399707995846
+}

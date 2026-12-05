@@ -1,0 +1,15 @@
+# Separate environment for the official AutoAWQ baseline (scripts/autoawq_baseline.py).
+# AutoAWQ 0.2.9 needs transformers <= 4.51 and torch 2.6.  Install with
+#   pip install -r requirements-awq.txt
+torch==2.6.0
+transformers==4.51.3
+autoawq==0.2.9
+accelerate==1.16.0
+datasets==5.0.1
+numpy==2.2.6
+safetensors==0.8.0
+tokenizers==0.21.4
+zstandard==0.25.0
+sentencepiece==0.2.1
+protobuf==7.36.2
+tqdm

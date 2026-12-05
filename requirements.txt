@@ -1,0 +1,24 @@
+# Main environment (Python 3.12, CUDA 12.8 driver or newer).  Install with
+#   pip install -r requirements.txt
+# requirements-lock.txt pins every transitive dependency of the environment used for results/.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+triton==3.6.0
+transformers==5.7.0
+accelerate==1.12.0
+datasets==4.5.0
+huggingface_hub==1.12.0
+safetensors==0.7.0
+tokenizers==0.22.2
+numpy==2.3.5
+tqdm==4.67.3
+zstandard==0.25.0
+sentencepiece==0.2.1
+protobuf==7.36.2
+# downstream evaluation
+lm_eval==0.4.11
+math-verify==0.9.0
+antlr4-python3-runtime==4.11.0
+sympy==1.14.0
+# tests
+pytest

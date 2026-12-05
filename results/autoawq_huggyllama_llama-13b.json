@@ -1,0 +1,11 @@
+{
+ "model": "huggyllama/llama-13b",
+ "autoawq": "0.2.9",
+ "transformers": "4.51.3",
+ "torch": "2.6.0+cu124",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "quant_time_s": 757.4000518321991,
+ "c4_segments": 256,
+ "wikitext2": 5.193179971511541,
+ "c4": 6.831824435171516
+}
